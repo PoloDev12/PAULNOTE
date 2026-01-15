@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <title>Paulnote – Calcul de moyenne</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #1b5e20;
+      color: white;
+      padding: 15px 25px;
+      border-radius: 12px;
+      margin-bottom: 20px;
+    }
+    .logo {
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: 2px;
+    }
+    .slogan {
+      font-size: 14px;
+      opacity: 0.9;
+      max-width: 60%;
+      text-align: right;
+    }
+    body {
+      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: linear-gradient(180deg, #e8f5e9, #ffffff);
+      padding: 20px;
+    }
+    h1 {
+      text-align: center;
+      color: #2e7d32;
+      font-weight: 700;
+      letter-spacing: 2px;
+    }
+    .container {
+      max-width: 520px;
+      margin: auto;
+      background: white;
+      padding: 20px;
+      border-radius: 16px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+      border-top: 8px solid #2e7d32;
+    }
+    .matiere {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      font-weight: 500;
+      padding: 8px 10px;
+      border-radius: 8px;
+      background: #f1f8f4;
+    }
+    input {
+      width: 80px;
+      padding: 6px;
+      border-radius: 6px;
+      border: 1px solid #c8e6c9;
+      font-family: 'Inter', sans-serif;
+    }
+    button {
+      width: 100%;
+      padding: 10px;
+      margin-top: 15px;
+      background: #2e7d32;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #1b5e20;
+      transform: scale(1.02);
+    }
+    .result {
+      margin-top: 20px;
+      font-size: 18px;
+      text-align: center;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="logo">PAULNOTE</div>
+    <div class="slogan">Ta moyenne générale, simplement.</div>
+  </header>
+
+  <div class="container">
+    <div class="matiere"><span>Maths</span><input type="number" step="0.01"></div>
+    <div class="matiere"><span>Français</span><input type="number" step="0.01"></div>
+    <div class="matiere"><span>Histoire-Géo</span><input type="number" step="0.01"></div>
+    <div class="matiere"><span>Anglais écrit</span><input type="number" step="0.01"></div>
+    <div class="matiere"><span>Anglais oral</span><input type="number" step="0.01"></div>
+    <div class="matiere"><span>SVT</span><input type="number" step="0.01"></div>
+    <div class="matiere"><span>Physique-Chimie</span><input type="number" step="0.01"></div>
+    <div class="matiere"><span>Espagnol écrit</span><input type="number" step="0.01"></div>
+    <div class="matiere"><span>Espagnol oral</span><input type="number" step="0.01"></div>
+    <div class="matiere"><span>Arts plastiques</span><input type="number" step="0.01"></div>
+    <div class="matiere"><span>Musique</span><input type="number" step="0.01"></div>
+    <div class="matiere"><span>Technologie</span><input type="number" step="0.01"></div>
+    <div class="matiere"><span>EPS</span><input type="number" step="0.01"></div>
+
+    <button onclick="calculerMoyenne()">Valider</button>
+
+    <div class="result" id="resultat"></div>
+  </div>
+
+  <script>
+    function calculerMoyenne() {
+      const inputs = document.querySelectorAll('input');
+      let total = 0;
+      let count = 0;
+
+      inputs.forEach(input => {
+        const value = parseFloat(input.value);
+        if (!isNaN(value)) {
+          total += value;
+          count++;
+        }
+      });
+
+      const resultat = document.getElementById('resultat');
+
+      if (count === 0) {
+        resultat.textContent = "Entre au moins une note 😅";
+        return;
+      }
+
+      const moyenne = (total / count).toFixed(2);
+      resultat.textContent = `Moyenne générale : ${moyenne} / 20`;
+    }
+  </script>
+
+  <a href="data:text/html;charset=utf-8,${encodeURIComponent(document.documentElement.outerHTML)}" download="paulnote.html" id="download-link" style="display:none">Télécharger</a>
+  <script>
+    // Génère un lien de téléchargement automatiquement
+    const downloadLink = document.getElementById('download-link');
+    downloadLink.href = 'data:text/html;charset=utf-8,' + encodeURIComponent(document.documentElement.outerHTML);
+  </script>
+</body>
+</html>
